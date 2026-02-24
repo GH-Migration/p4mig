@@ -1,0 +1,85 @@
+To Migrate Asset Legacy Field: in (DC)-pre migration
+
+Create Respective basic asset field & Apply the project and asset contexts of respective legacy field.
+then run groovy script in script runner to copy the values of legacy fields in issues to the newly created field.
+
+To Migrate Asset Reference Field: in (Cloud)- post migration
+
+Created Respective basic asset field & Applied the project and asset contexts of respective reference field.
+Imported CSV export and import
+
+1.Compare sheets will be given.
+2.Asset Context configuration for 9 fields (Take SS).
+
+After Migration:
+1. Create the 9 fields ,add screen contexts,Add Asset Context(SS)
+2. Export From DC and do the vlookup and makeready for Import
+3.Import to Cloud
+4. Now Add the project context 
+5. Check the issue count DC V/S Cloud for each field.
+
+JWT: After Migration
+errors, warnings: validators fixed
+
+TestFlo to X-ray Migration: After Migration
+-Add dummyfield(Labelfield) and add values to each issues---x-ray
+-Bulk Edit--Testcase to test conversion
+-To fetch the customfieldids
+-Run scripts in backend
+
+PlantUML: Configure the PlantUML diagram in each pages
+
+
+****************************************************************************************************************************
+
+
+Pre-Migration
+
+Confluence -- Remove Anonymous public access
+Issue type fix
+workflow screens fixing
+Asset legacy
+
+1qa
+
+
+Post-Migration
+
+Asset Reference field
+JWT: errors,warnings validators,post functions to be fixed
+TestFlo: Add dummyfield(Labelfield) and add values to each issues---x-ray
+Bulk Edit--Testcase to test conversion
+To fetch the customfieldids
+PlantUml: Configure the PlantUML diagram in each pages
+
+
+************************************************************************************************************************************
+
+https://developer.atlassian.com/server/confluence/rest/v9214/api-group-space-permissions/#api-rest-api-space-spacekey-permissions-anonymous-revoke-put
+
+Revoke space permissions from anonymous user:
+PUT
+/rest/api/space/{spaceKey}/permissions/anonymous/revoke
+
+curl --request PUT \
+  --url 'http://{baseurl}/confluence/rest/api/space/{spaceKey}/permissions/anonymous/revoke' \
+  --header 'Content-Type: application/json' \
+  --data '[
+  {
+    "targetType": "space read",
+    "operationKey": "delete"
+  }
+]'
+
+
+Example request URI's: https://example.com/confluence/rest/api/space/TESTSPACE/permissions/anonymous/revoke
+
+
+
+
+
+
+
+
+
+ 
